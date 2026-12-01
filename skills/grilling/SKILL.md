@@ -1,9 +1,9 @@
 ---
 name: grilling
-description: Пошаговое интервью по дереву решений раундами вопросов. Открывай, когда есть 3+ связанных развилки требований, поведения или узких кейсов; для 1–2 простых вопросов спрашивай напрямую без этого навыка.
+description: Пошаговое интервью раундами вопросов для уточнения требований до планирования и кода. Открывай всегда, когда в задаче на фичу, рефакторинг или дизайн есть недосказанность, граничные случаи или 2+ развилки решений; пропускай только для одного простого вопроса.
 ---
 
-Skip this skill for 1–2 straightforward clarifying questions — just ask directly. Use it when material behavior, constraints, or edge cases branch into multiple dependent decisions.
+Skip this skill only for a single quick clarifying question — just ask directly. Use it whenever a feature, refactor, or design request leaves material behavior, constraints, or edge cases open (2+ decisions or branches).
 
 Interview the user thoroughly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 

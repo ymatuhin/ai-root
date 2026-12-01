@@ -1,0 +1,5 @@
+interface:
+  display_name: "call-modern-web-guidance"
+  short_description: "Открыть modern-web-guidance для задач по HTML, CSS, UI и клиентскому JS"
+policy:
+  allow_implicit_invocation: true
