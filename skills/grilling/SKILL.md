@@ -7,7 +7,7 @@ Skip this skill only for a single quick clarifying question — just ask directl
 
 Interview the user thoroughly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Default your `➡️` recommendation to the **simplest option** (minimum code, state, and new abstractions), not the most feature-complete one. Whenever a branch noticeably affects implementation size or complexity, state the **complexity cost** in 1 line inside the question (e.g., *"Option A: no new state, matches the existing feature; Option B: ~100 lines and a second async pipeline"*). Then wait for the user's answers before the next round.
 
 Format a round like so:
 
