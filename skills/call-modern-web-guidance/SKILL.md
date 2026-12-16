@@ -5,4 +5,4 @@ description: Современные паттерны HTML, CSS, доступно
 
 # Вызов Modern Web Guidance
 
-Перед реализацией или заметной правкой веб-UI, CSS, семантики/доступности или клиентского JS открой и выполни инструкции из [modern-web-guidance](../modern-web-guidance/SKILL.md).
+Открой и выполни инструкции из [modern-web-guidance](../modern-web-guidance/SKILL.md).
