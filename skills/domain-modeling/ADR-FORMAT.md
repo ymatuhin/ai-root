@@ -24,7 +24,35 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+Scan the target `docs/adr/` directory for the highest existing number and increment by one.
+
+## Single vs multi-context repos
+
+**Single context (most repos):** One `docs/adr/` directory at the repo root.
+
+**Multiple contexts or packages:** An `ADR-MAP.md` at the repo root maps ADR scopes to their `docs/adr/` directories (without listing individual ADR files):
+
+```md
+# ADR Map
+
+## Scopes
+
+- [Cross-package](./docs/adr): decisions and contracts spanning multiple packages
+- [Web App](./apps/web/docs/adr): local decisions for the web app
+
+## Where to put a new ADR
+
+- Cross-package decision (2+ packages, shared contract, or monorepo setup) → root `docs/adr/`
+- Local decision for a single package or context → `<package>/docs/adr/` (create lazily on first ADR and register it in this map)
+```
+
+The skill infers which structure applies:
+
+- If `ADR-MAP.md` exists, read it to find the target `docs/adr/` directory; when creating a new `<package>/docs/adr/` for the first ADR in that scope, register it in `ADR-MAP.md`
+- If `ADR-MAP.md` does not exist but `GLOSSARY-MAP.md` exists, use root `docs/adr/` for shared decisions and `<context>/docs/adr/` for context-specific ones (create `ADR-MAP.md` when local `docs/adr/` directories appear or ADR scopes diverge from glossary contexts)
+- If neither exists, use a single root `docs/adr/` created lazily on the first ADR
+
+When multiple scopes exist, infer whether the decision is cross-cutting or local to one package/context. If unclear, ask.
 
 ## When to offer an ADR
 
