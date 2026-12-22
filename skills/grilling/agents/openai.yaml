@@ -1,5 +1,5 @@
 interface:
   display_name: "grilling"
-  short_description: "Подробное интервью по дереву решений раундами вопросов"
+  short_description: "Согласовать связанные требования к задаче"
 policy:
   allow_implicit_invocation: true

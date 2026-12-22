@@ -1,5 +1,5 @@
 interface:
   display_name: "explore"
-  short_description: "Выбрать подход и сравнить варианты с ценой и главным риском"
+  short_description: "Исследовать причину бага или выбрать подход"
 policy:
   allow_implicit_invocation: true

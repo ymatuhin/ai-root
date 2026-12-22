@@ -1,5 +1,5 @@
 interface:
   display_name: "review"
-  short_description: "Проверить дефекты, правила и требования к изменениям"
+  short_description: "Проверить изменения или текущую реализацию без правок"
 policy:
   allow_implicit_invocation: true
