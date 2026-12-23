@@ -19,7 +19,7 @@
 | [good-naming](good-naming/SKILL.md) | Чеклист выбора и перепроверки имён в коде |
 | [frontend-design](frontend-design/SKILL.md) | Разработка визуального решения, если его не задают макет и дизайн-система |
 | [call-modern-web-guidance](call-modern-web-guidance/SKILL.md) | Русскоязычная обёртка для выбора нетривиальных механизмов HTML, CSS и браузерных API |
-| [modern-web-guidance](modern-web-guidance/SKILL.md) | Справочник современных веб-API и UI-паттернов (оригинал без правок) |
+| [modern-web-guidance](modern-web-guidance/SKILL.md) | Справочник современных веб-API и UI-паттернов (локально сужено описание навыка и убран обязательный итоговый отчёт) |
 
 ### Ручные (`disable-model-invocation: true`) (2)
 
