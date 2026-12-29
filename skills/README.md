@@ -14,7 +14,7 @@
 | [grilling](grilling/SKILL.md) | Согласование нескольких связанных требований |
 | [domain-modeling](domain-modeling/SKILL.md) | Предметная модель, словарь терминов ([GLOSSARY-FORMAT.md](domain-modeling/GLOSSARY-FORMAT.md)) и запись ADR ([ADR-FORMAT.md](domain-modeling/ADR-FORMAT.md)) |
 | [implement](implement/SKILL.md) | Выполнение задачи в коде со встроенным ревью, исправлением очевидных дефектов и согласованием спорных пунктов |
-| [review](review/SKILL.md) | Ревью изменений и текущего кода без правок. [Выбор объёма](review/CHANGES.md) и [полная проверка](review/CHECKS.md) |
+| [review](review/SKILL.md) | Ревью изменений и текущего кода без правок. [Выбор объёма](review/CHANGES.md) |
 | [simplify-code](simplify-code/SKILL.md) | Оценка сложности или упрощение с сохранением поведения |
 | [good-naming](good-naming/SKILL.md) | Чеклист выбора и перепроверки имён в коде |
 | [frontend-design](frontend-design/SKILL.md) | Разработка визуального решения, если его не задают макет и дизайн-система |
