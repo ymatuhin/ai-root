@@ -1,5 +1,5 @@
 interface:
   display_name: "retro"
-  short_description: "Ретроспектива сессии и улучшение правил и окружения"
+  short_description: "Ретроспектива истории сессий и улучшение правил, проверок и окружения"
 policy:
   allow_implicit_invocation: false

@@ -1,25 +1,36 @@
 ---
 name: retro
-description: Ретроспектива сессии и предложения по улучшению правил, навыков и окружения агента.
+description: Ретроспектива истории сессий (по умолчанию за 30 дней) и предложения по улучшению правил, навыков, проверок и окружения агента.
+argument-hint: "Период, проект или конкретная сессия (по умолчанию: текущий проект за 30 дней)"
 disable-model-invocation: true
 ---
 
-The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+# Ретроспектива
 
-## Steps
+Предлагай улучшения окружения агента, правил, навыков и проверок проекта на основе реальной истории запусков. Работает в режиме отчёта без правок кода и конфигов.
 
-1. Keep suggestions concrete, concise, and backed by observed events from the session.
+## Объём и сбор данных
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
+1. По умолчанию анализируй историю **текущего проекта за последние 30 дней**, включая worktree того же репозитория. Если пользователь указал другой период, проект или конкретную сессию — используй их.
+2. Проверь доступные источники логов на машине и отфильтруй сессии нужного проекта и периода:
+   - Claude Code: `~/.claude/projects/*<проект>*/**/*.jsonl` (включая каталоги worktree).
+   - Codex: `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` (и `.jsonl.zst`), `~/.codex/archived_sessions/`, при необходимости `~/.codex/state_5.sqlite` и `~/.codex/thread_history_1.sqlite`.
+   - Antigravity: `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl` (при `truncated_fields` читай только нужную строку из `transcript_full.jsonl`).
+   - OpenCode: `~/.local/share/opencode/opencode.db` (если есть сессии за период).
+3. Не тащи десятки сырых транскриптов целиком в контекст. Сначала прогони лёгкий read-only скрипт (Python/jq/rg/sqlite3), чтобы собрать сводку за период: число сессий по агентам, повторяющиеся ошибки команд и инструментов, длительность/частоту медленных вызовов, срабатывания линтеров/тестов/хуков, повторные исправления одних и тех же мест. Полные фрагменты транскриптов читай точечно по найденным паттернам и выбросам. При доступности делегирования можно распараллелить разбор по агентам.
+4. Если история какого-то используемого агента обрезана короче запрошенного периода (например, короткий `cleanupPeriodDays`), отметь это отдельной находкой.
 
-3. Look for candidates for improvement in these categories.
+## Категории улучшений
 
-- **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
-- **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo's own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
-- **Coding standards**: should the **reviewer agent** be given a new rule to enforce? Should an existing rule be removed or clarified? Classify the violation first: a **mechanical** one (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check, full stop: a custom rule in the repo's own linter, a new pre-commit hook, or a new CI job, whichever the repo's language and existing guardrail make cheapest. Default to building the check over writing the rule. Reserve `CODING_STANDARDS.md` for genuine **judgement calls** (cross-file consistency, "matches the surrounding style," anything no guardrail could ever substitute for). _Use when_ the reviewer agent failed to catch a mistake.
-- **Global AGENTS.md**: are there any steering instructions that should be moved to coding standards (or automated checks) instead? _Use when_ the AGENTS.md file is particularly large - in the repo OR the user's global scope.
-- **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
-- **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
-- **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
+Ищи повторяющиеся паттерны (а не единичные случайности, кроме критичных рисков) в этих категориях:
 
-4. Present these candidates to the user, in order of severity.
+- **Автоматические проверки.** Какие ошибки агента повторялись и могли быть пойманы механически (линтер, типы, тесты, архитектурные проверки, хуки)? Сначала проверь существующие скрипты проверки, pre-commit и CI репозитория: неподключённая или сломанная проверка — отдельная находка, не изобретай дубль. Репозиторий без базового guardrail (хука или CI на lint/typecheck/test) — тоже находка.
+- **Скорость инструментов и ресурсы.** Какие команды, скрипты, CLI/MCP или проверки регулярно тормозили работу, запускались лишний раз целиком вместо точечного прогона или упирались в CPU/RAM? Приводи числа: число вызовов, время ожидания, затронутые команды.
+- **Навигация и доступ к информации.** Где агенты тратили много шагов на поиск файлов, скрытых зависимостей или отсутствующего контекста (логи dev-сервера, схемы, контракты, документация)? Поможет ли указатель в документации или read-only доступ к источнику?
+- **Правила, навыки и стандарты.** Механическое нарушение (синтаксис, запрещённый API, форма импорта, расположение файлов) всегда переводи в детерминированную проверку (линтер/хук/CI), а не в текстовое правило. Текстовые правила (`AGENTS.md`, стандарты, навыки) оставляй только для суждений. Отмечай также инструкции-пустышки (no-op), дубли линтера и разросшиеся правила, которые стоит сократить или вынести.
+
+## Отчёт
+
+1. В начале укажи фактический охват: период, проект, число проанализированных сессий по каждому агенту и недоступные/пустые источники.
+2. Выведи кандидатов на улучшение по убыванию эффекта. Если есть находки и для проекта, и для глобального сетапа (`ai-root`, конфиги агентов), раздели их на два блока.
+3. Для каждого пункта укажи: **что наблюдалось** (частота, числа времени/сессий, конкретные примеры), **предложение** и **цену/риск**.
