@@ -3,6 +3,7 @@ name: modern-web-guidance
 description: |
   Search tool for modern web platform APIs and UI implementation patterns. Open before building or modernizing non-trivial HTML/CSS/client-side JS features (dialogs/popovers, anchor positioning, container queries, view transitions, scroll-driven animations, custom selects, forms/autofill, accessibility, CWV, sanitization, passkeys, dates/timezones, WebAssembly).
   Skip for: backend, build/tooling/tests, trivial styling or copy tweaks, and throwaway prototypes.
+disable-model-invocation: true
 ---
 
 # Modern Web Guidance

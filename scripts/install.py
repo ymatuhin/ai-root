@@ -67,11 +67,14 @@ def main():
             if not destination.is_symlink():
                 continue
             try:
-                source = destination.resolve()
-            except (OSError, RuntimeError):
-                print(f'Skip: cannot resolve {destination}')
+                raw_target = Path(os.readlink(destination))
+            except OSError:
+                print(f'Skip: cannot readlink {destination}')
                 continue
-            if source.parent == ROOT / 'skills' and not source.is_dir():
+            link_target = Path(
+                os.path.normpath(str(raw_target if raw_target.is_absolute() else destination.parent / raw_target))
+            )
+            if link_target.parent == ROOT / 'skills' and not destination.is_dir():
                 backup(destination)
 
     for skill in skills:

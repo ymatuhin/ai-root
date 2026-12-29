@@ -4,6 +4,9 @@
 
 ## 2026-12
 
+- В `AGENTS.md`, `implement`, `simplify-code` и `review` усилены принципы Karpathy `Think Before Coding` и `Simplicity First`: явные допущения и варианты до правок, минимальный код без одноразовых абстракций, тихих фолбэков и шунтов обратной совместимости; задана согласованность затронутых доков, комментариев и связанных мест без несвязанного рефакторинга. В `review` добавлены пропуск стайл-придирок линтера и `good-naming` в список обязательного чтения субагента; в `implement` продублирована оговорка о запрете дублирования ревью родителя внутри субагента-исполнителя. Сокращены тексты 7 крупнейших собственных навыков (`review`, `retro`, `implement`, `frontend-design`, `good-naming`, `domain-modeling`, `simplify-code`) с сохранением всех правил и ссылок.
+- Отключён автовызов у `modern-web-guidance` (`disable-model-invocation: true`, `allow_implicit_invocation: false`) в пользу обёртки `call-modern-web-guidance`; `lgtmaybe` отражён в каталоге `skills/README.md`; в `retro` добавлено отслеживание реальной вызываемости навыков.
+- Добавлен скрипт самопроверки `scripts/check.py` (бюджет `AGENTS.md`, frontmatter и симлинки навыков, синхронность `skills/README.md`, правила Codex) и исправлена очистка битых симлинков навыков в `scripts/install.py`.
 - Добавлена русскоязычная обёртка `call-modern-web-guidance` для выбора нетривиальных механизмов HTML, CSS и браузерных API; после отказов песочницы Codex на `npx`/`pnpx` основным способом сделан локальный поиск по `modern-web-guidance/guides/`.
 - В `domain-modeling` добавлена поддержка `ADR-MAP.md` для монорепозиториев и возвращены компактные шаблоны `ADR-MAP.md` и `GLOSSARY-MAP.md`.
 - В `AGENTS.md` добавлен раздел «Выбор навыков», сокращены тексты 9 навыков, три методики ревью (`BUGS.md`, `SPEC.md`, `STANDARDS.md`) объединены в `CHECKS.md`, `explore` расширен на поиск причин багов, в `implement` обобщены правила тестов.

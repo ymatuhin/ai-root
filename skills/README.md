@@ -2,7 +2,7 @@
 
 Глобальные скиллы для Claude Code, Codex, OpenCode и Antigravity. Источник — эта папка; подключение через символические ссылки описано в [README репозитория](../README.md).
 
-## Активные скиллы (12)
+## Активные скиллы (13)
 
 ### Автовызов (10)
 
@@ -19,14 +19,15 @@
 | [good-naming](good-naming/SKILL.md) | Чеклист выбора и перепроверки имён в коде |
 | [frontend-design](frontend-design/SKILL.md) | Разработка визуального решения, если его не задают макет и дизайн-система |
 | [call-modern-web-guidance](call-modern-web-guidance/SKILL.md) | Русскоязычная обёртка для выбора нетривиальных механизмов HTML, CSS и браузерных API |
-| [modern-web-guidance](modern-web-guidance/SKILL.md) | Справочник современных веб-API и UI-паттернов (локально сужено описание навыка и убран обязательный итоговый отчёт) |
+| [lgtmaybe](lgtmaybe/SKILL.md) | Открыть текущие Git-изменения в lgtmaybe с кратким резюме и разбивкой по этапам ревью (внешний симлинк) |
 
-### Ручные (`disable-model-invocation: true`) (2)
+### Ручные (`disable-model-invocation: true`) (3)
 
 | Навык | Назначение |
 | --- | --- |
 | [handoff](handoff/SKILL.md) | Сводка сессии в `/tmp` для продолжения в новой сессии |
 | [retro](retro/SKILL.md) | Ретроспектива истории сессий (по умолчанию за 30 дней) и предложения по улучшению правил, проверок и окружения |
+| [modern-web-guidance](modern-web-guidance/SKILL.md) | Справочник современных веб-API и UI-паттернов; вызывается через `call-modern-web-guidance` или явно |
 
 ## Архив
 
